@@ -4,6 +4,7 @@ import json
 from typing import Any
 
 from anthropic import Anthropic
+from anthropic.types import TextBlock
 
 from common.secrets import get_secret
 
@@ -72,3 +73,15 @@ def generate_report_narrative(data: dict[str, Any], prompt_template: str = REPOR
         messages=[{"role": "user", "content": prompt}],
     )
     return "".join(block.text for block in message.content if block.type == "text")
+
+
+def ask_claude(system: str, user: str, max_tokens: int = 1024) -> str:
+    """Generic one-shot Claude call: system + single user turn -> text."""
+    client = Anthropic(api_key=get_secret("anthropic-api-key", "ANTHROPIC_API_KEY"))
+    message = client.messages.create(
+        model=MODEL,
+        max_tokens=max_tokens,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    return "\n".join(b.text for b in message.content if isinstance(b, TextBlock))
