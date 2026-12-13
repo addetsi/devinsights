@@ -230,3 +230,5 @@ ml/models/
 logs/
 set_env.sh
 .user.yml
+embeddings/chroma_db/
+logs/
