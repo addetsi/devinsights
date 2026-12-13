@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devinsights-config
+  namespace: devinsights
+data:
+  KEY_VAULT_NAME: "kv-devinsights-dev"
+  AZURE_CLIENT_ID: "<user-assigned-identity-client-id>"
+  SQL_SERVER: "sqldb-devinsights-dev.database.windows.net"
