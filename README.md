@@ -100,7 +100,7 @@ terraform destroy
 A natural-language Q&A page over compliance report history. Past reports are
 chunked, embedded locally (sentence-transformers) and stored in ChromaDB; a
 question retrieves the relevant history, combines it with current gold-layer
-facts, and Claude answers — grounded, with source citations and a query audit
+facts, and Claude answers grounded, with source citations and a query audit
 log. Embedding is local, so report text never leaves the machine; only the
 final prompt reaches Claude.
 
